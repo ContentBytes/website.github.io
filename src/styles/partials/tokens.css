@@ -9,7 +9,7 @@
 
   --text-highlight: #F5E55C;
 
-  --font-main: "Space Grotesk", sans-serif;
+  --font-main: var(--font-space-grotesk);
   --font-white: #FFFFFF;
   --font-black: #000000;
 

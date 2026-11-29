@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 ---
 
 <!doctype html>
@@ -11,6 +12,7 @@ import '../styles/global.css';
 		<link rel="icon" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Content Bytes</title>
+		<Font cssVariable="--font-space-grotesk" />
 	</head>
 	<body>
 		<slot />

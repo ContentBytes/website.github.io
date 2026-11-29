@@ -1,0 +1,60 @@
+---
+import Section from "./common/Section.astro";
+
+import { Image } from "astro:assets";
+import Logo from "../assets/logo/logo-black-font.svg";
+import EmailIcon from "../assets/icons/email.svg";
+
+import { site } from "../data/site";
+---
+
+<footer>
+  <Section>
+    <div class="footer">
+      <div class="footer_content">
+        <Image src={Logo} alt="Logo of Content Bytes" class="logo" />
+      </div>
+      <div class="footer_links">
+        <a href={`mailto:${site.email}`} class="footer_link">
+          <EmailIcon class="icon" aria-hidden="true" />
+          Email
+        </a>
+        <a href={site.socials.instagram} class="footer_link">Instagram</a>
+        <a href={site.socials.linkedin} class="footer_link">LinkedIn</a>
+      </div>
+    </div>
+  </Section>
+</footer>
+
+<style>
+  .logo {
+    height: 50px;
+    width: auto;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--font-black);
+  }
+
+  .footer_links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer_link:hover {
+    color: var(--main-green);
+  }
+</style>
