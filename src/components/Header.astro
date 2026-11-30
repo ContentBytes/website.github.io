@@ -1,0 +1,52 @@
+---
+import Section from "./common/Section.astro";
+
+import { Image } from "astro:assets";
+import Logo from "../assets/logo/logo-black-font.svg";
+
+const CAKE_CONF_URL = "https://cakeconf.contentbytes.pl/";
+---
+
+<header>
+  <Section>
+    <div class="header_container">
+      <div class="header_logo">
+        <Image src={Logo} alt="Logo of Content Bytes" class="logo" />
+      </div>
+      <div class="header_links">
+        <a href="/" class="header_link">
+          Events
+        </a>
+        <a href={CAKE_CONF_URL} target="_blank" rel="noopener" class="header_link">
+          CAKE conf
+        </a>
+      </div>
+    </div>
+  </Section>
+</header>
+
+<style>
+  .header_container {
+    padding-bottom: 32px;
+    border-bottom: 1px solid #535a51;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    height: 50px;
+    width: auto;
+  }
+
+  .header_links {
+    display: flex;
+    gap: 54px;
+  }
+
+  .header_link {
+    text-decoration: none;
+    color: var(--font-black);
+    font-weight: 700;
+  }
+</style>
