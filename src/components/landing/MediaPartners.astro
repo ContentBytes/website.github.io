@@ -1,8 +1,8 @@
 ---
 import Section from "../common/Section.astro";
 import SectionHeading from "../common/SectionHeading.astro";
+import ShadowCard from "../common/ShadowCard.astro";
 
-import { Image } from "astro:assets";
 import TWK from "../../assets/partners/techwriter-koduje.png";
 import TWPL from "../../assets/partners/techwriter-pl.png";
 import Ways from "../../assets/partners/ways.png";
@@ -33,17 +33,15 @@ const partners = [
     <div class="partners">
       {partners.map((partner) => (
         <div class="partner">
-        <a href={partner.url} target="_blank" rel="noopener noreferrer">
-          <div class="partner-logo">
-            <Image
-              src={partner.image}
-              alt={partner.name}
-              width={80}
-              height={80}
-            />
-          </div>
-        </a>
-        <p class="partner-name">{partner.name}</p></div>
+          <ShadowCard
+            image={partner.image}
+            alt={partner.name}
+            href={partner.url}
+            width={80}
+            height={80}
+          />
+          <p class="partner-name">{partner.name}</p>
+        </div>
       ))}
     </div>
   </div>
@@ -79,15 +77,8 @@ const partners = [
     align-items: center;
   }
 
-  .partner-logo {
-    border: 1px solid var(--font-black);
-    padding: 32px;
-    box-shadow: 5px 5px var(--font-black);
-    display: flex;
-    justify-content: center;
-  }
-
   .partner-name {
     align-self: flex-start;
     font-weight: 700;
+  }
 </style>
