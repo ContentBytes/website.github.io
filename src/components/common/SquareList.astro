@@ -2,12 +2,13 @@
 interface Props {
   items: string[];
   align?: "left" | "center";
+  color?: "green" | "yellow";
 }
 
-const { items, align = "center" } = Astro.props;
+const { items, align = "center", color = "green" } = Astro.props;
 ---
 
-<ul class:list={["square-list", align]}>
+<ul class:list={["square-list", align, color]}>
   {items.map((item) => <li>{item}</li>)}
 </ul>
 
@@ -24,6 +25,9 @@ const { items, align = "center" } = Astro.props;
   .left   { justify-content: flex-start; }
   .center { justify-content: center; }
 
+  .green  { --square-color: var(--main-green); }
+  .yellow { --square-color: var(--main-yellow); }
+
   li {
     display: flex;
     align-items: center;
@@ -35,6 +39,6 @@ const { items, align = "center" } = Astro.props;
     width: 1rem;
     height: 1rem;
     flex-shrink: 0;
-    background-color: var(--main-green);
+    background-color: var(--square-color);
   }
 </style>

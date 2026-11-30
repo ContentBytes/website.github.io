@@ -1,0 +1,47 @@
+---
+import Section from "../common/Section.astro";
+import SectionHeading from "../common/SectionHeading.astro";
+import SquareList from "../common/SquareList.astro";
+---
+
+<div class="contact_us">
+  <Section>
+    <div class="section_heading">
+    <SectionHeading
+      number="09"
+      title="Say hello"
+      color="white"
+      align="center"
+    /></div>
+    <SquareList
+      items={["Explore", "Conferences", "Networking"]}
+      color="yellow"
+    />
+    <div class="content">
+      <p class="content_title">Contact us</p>
+      <p>We're happy to hear from you!</p>
+    </div>
+  </Section>
+</div>
+
+<style>
+  .contact_us {
+    background-color: var(--font-black);
+    color: var(--font-white);
+    padding-bottom: 60px;
+  }
+
+  .section_heading {
+    padding: 60px 0px;
+  }
+
+  .content {
+    text-align: center;
+  }
+
+  .content_title {
+    font-size: 64px;
+    font-weight: 600;
+    margin-bottom: 0px;
+  }
+</style>
