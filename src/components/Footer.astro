@@ -4,8 +4,16 @@ import Section from "./common/Section.astro";
 import { Image } from "astro:assets";
 import Logo from "../assets/logo/logo-black-font.svg";
 import EmailIcon from "../assets/icons/email.svg";
+import LinkedInIcon from "../assets/icons/linkedin.svg";
+import InstagramIcon from "../assets/icons/instagram.svg";
 
 import { site } from "../data/site";
+
+const links = [
+  { label: "Email", href: `mailto:${site.email}`, Icon: EmailIcon },
+  { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
+  { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon },
+];
 ---
 
 <footer>
@@ -15,12 +23,14 @@ import { site } from "../data/site";
         <Image src={Logo} alt="Logo of Content Bytes" class="logo" />
       </div>
       <div class="footer_links">
-        <a href={`mailto:${site.email}`} class="footer_link">
-          <EmailIcon class="icon" aria-hidden="true" />
-          Email
-        </a>
-        <a href={site.socials.instagram} class="footer_link">Instagram</a>
-        <a href={site.socials.linkedin} class="footer_link">LinkedIn</a>
+        <div class="footer_links">
+          {links.map(({ label, href, Icon }) => (
+            <a href={href} class="footer_link">
+              <Icon class="icon" aria-hidden="true" />
+              {label}
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </Section>
