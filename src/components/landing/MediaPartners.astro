@@ -1,0 +1,93 @@
+---
+import Section from "../common/Section.astro";
+import SectionHeading from "../common/SectionHeading.astro";
+
+import { Image } from "astro:assets";
+import TWK from "../../assets/partners/techwriter-koduje.png";
+import TWPL from "../../assets/partners/techwriter-pl.png";
+import Ways from "../../assets/partners/ways.png";
+
+const partners = [
+  {
+    name: "Tech Writer Koduje",
+    image: TWK,
+    url: "https://techwriterkoduje.pl",
+  },
+  { name: "techwriter.pl", image: TWPL, url: "https://techwriter.pl" },
+  { name: "WaysConf", image: Ways, url: "https://waysconf.com" },
+];
+---
+
+<Section>
+  <SectionHeading
+    number="04"
+    title="Media partners"
+    color="green"
+    align="left"
+  />
+  <div class="partners-container">
+    <h3>
+      We need <br />
+      <span class="underline">megaphones</span>
+    </h3>
+    <div class="partners">
+      {partners.map((partner) => (
+        <div class="partner">
+        <a href={partner.url} target="_blank" rel="noopener noreferrer">
+          <div class="partner-logo">
+            <Image
+              src={partner.image}
+              alt={partner.name}
+              width={80}
+              height={80}
+            />
+          </div>
+        </a>
+        <p class="partner-name">{partner.name}</p></div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  h3 {
+    font-size: 64px;
+    margin: 0;
+  }
+
+  .underline {
+    text-decoration: underline 0.4em var(--text-highlight);
+    text-underline-offset: -0.23em;
+    text-decoration-skip-ink: none;
+  }
+
+  .partners-container {
+    display: flex;
+    gap: 32px;
+  }
+
+  .partners {
+    display: flex;
+    gap: 32px;
+    flex-direction: column;
+    margin-left: auto;
+  }
+
+  .partner {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .partner-logo {
+    border: 1px solid var(--font-black);
+    padding: 32px;
+    box-shadow: 5px 5px var(--font-black);
+    display: flex;
+    justify-content: center;
+  }
+
+  .partner-name {
+    align-self: flex-start;
+    font-weight: 700;
+</style>

@@ -1,0 +1,31 @@
+---
+import Section from "../common/Section.astro";
+import SectionHeading from "../common/SectionHeading.astro";
+
+import { Image } from "astro:assets";
+import Forte from "../../assets/partners/forte.svg";
+---
+
+<Section>
+  <SectionHeading number="07" title="Sponsors" color="green" align="left" />
+  <h3>Backed by</h3>
+  <a href="https://fortedigital.com/" target="_blank" rel="noopener noreferrer">
+    <div class="partner-logo">
+      <Image src={Forte} alt="Forte" height={60} />
+    </div>
+  </a>
+</Section>
+
+<style>
+  h3 {
+    font-size: 64px;
+  }
+
+  .partner-logo {
+    border: 1px solid var(--font-black);
+    box-shadow: 5px 5px var(--font-black);
+    padding: 32px;
+    display: flex;
+    justify-content: center;
+  }
+</style>
