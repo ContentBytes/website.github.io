@@ -1,6 +1,10 @@
 ---
-const firstLine = "A little curiosity goes a long way";
-const secondLine = "Have a byte";
+interface Props {
+  firstLine: string;
+  secondLine: string;
+}
+
+const { firstLine, secondLine } = Astro.props;
 ---
 
 <div class="info-bar">

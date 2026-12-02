@@ -1,13 +1,18 @@
 ---
 import Section from "./common/Section.astro";
+import InfoBar from "./InfoBar.astro";
 
 import { Image } from "astro:assets";
 import Logo from "../assets/logo/logo-black-font.svg";
 
 const CAKE_CONF_URL = "https://cakeconf.contentbytes.pl/";
+
+const firstLine = "Take a slice of content";
+const secondLine = "Have a byte";
 ---
 
 <header>
+  <InfoBar firstLine={firstLine} secondLine={secondLine} />
   <Section>
     <div class="header_container">
       <div class="header_logo">

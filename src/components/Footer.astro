@@ -1,5 +1,6 @@
 ---
 import Section from "./common/Section.astro";
+import InfoBar from "./InfoBar.astro";
 
 import { Image } from "astro:assets";
 import Logo from "../assets/logo/logo-black-font.svg";
@@ -14,6 +15,9 @@ const links = [
   { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
   { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon },
 ];
+
+const firstLine = "Made of ideas";
+const secondLine = "Powered by people";
 ---
 
 <footer>
@@ -34,6 +38,7 @@ const links = [
       </div>
     </div>
   </Section>
+  <InfoBar firstLine={firstLine} secondLine={secondLine} />
 </footer>
 
 <style>
