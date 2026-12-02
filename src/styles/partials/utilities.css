@@ -1,0 +1,5 @@
+.text-highlight {
+  text-decoration: underline 0.4em var(--text-highlight);
+  text-underline-offset: -0.23em;
+  text-decoration-skip-ink: none;
+}
