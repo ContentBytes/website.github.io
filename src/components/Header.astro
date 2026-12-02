@@ -1,6 +1,7 @@
 ---
 import Section from "./common/Section.astro";
 import InfoBar from "./InfoBar.astro";
+import ButtonLink from "./common/ButtonLink.astro";
 
 import { Image } from "astro:assets";
 import Logo from "../assets/logo/logo-black-font.svg";
@@ -25,6 +26,7 @@ const secondLine = "Have a byte";
         <a href={CAKE_CONF_URL} target="_blank" rel="noopener" class="header_link">
           CAKE conf
         </a>
+        <ButtonLink label="Say hello" href="/" icon="email" variant="white" />
       </div>
     </div>
   </Section>
@@ -47,6 +49,7 @@ const secondLine = "Have a byte";
   .header_links {
     display: flex;
     gap: 54px;
+    align-items: center;
   }
 
   .header_link {

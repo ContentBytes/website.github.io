@@ -1,0 +1,62 @@
+---
+import ArrowIcon from "../../assets/icons/arrow-down.svg";
+import EmailIcon from "../../assets/icons/email.svg";
+
+const icons = {
+  arrow: ArrowIcon,
+  email: EmailIcon,
+};
+
+interface Props {
+  label: string;
+  href: string;
+  icon?: keyof typeof icons;
+  variant?: "green" | "white";
+  external?: boolean;
+}
+
+const { label, href, icon, variant = "green", external = false } = Astro.props;
+const Icon = icon ? icons[icon] : null;
+---
+
+<a
+  class:list={["button", `button--${variant}`]}
+  href={href}
+  {...(external && { target: "_blank", rel: "noopener" })}
+>
+  {label}
+  {Icon && <Icon class="button-icon" aria-hidden="true" />}
+</a>
+
+<style>
+  .button {
+    border: 1px solid var(--font-black);
+    box-shadow: 5px 5px var(--font-black);
+    padding: 20px 35px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .button--green {
+    background-color: var(--main-green);
+    color: var(--font-white);
+  }
+
+  .button--white {
+    background-color: var(--font-white);
+    color: var(--font-black);
+  }
+
+  .button:hover {
+    background-color: var(--main-yellow);
+    color: var(--font-black);
+  }
+
+  .button-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+</style>

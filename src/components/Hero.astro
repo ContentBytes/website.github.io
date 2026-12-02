@@ -1,6 +1,7 @@
 ---
 import Section from "./common/Section.astro";
 import SquareList from "./common/SquareList.astro";
+import ButtonLink from "./common/ButtonLink.astro";
 ---
 
 <Section>
@@ -24,13 +25,14 @@ import SquareList from "./common/SquareList.astro";
         other.
       </p>
     </div>
+    <ButtonLink label="Check upcoming events" href="/" icon="arrow" />
   </div>
 </Section>
 
 <style>
   .hero {
     text-align: center;
-    padding-top: 100px; 
+    padding: 100px 0; 
   }
 
   h1 {
@@ -40,6 +42,7 @@ import SquareList from "./common/SquareList.astro";
   .hero_content {
     color: #535a51;
     line-height: 1.6;
+    padding-bottom: 50px;
   }
 
   .highlight {
