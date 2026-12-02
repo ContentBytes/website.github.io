@@ -1,0 +1,77 @@
+---
+import Section from "../common/Section.astro";
+import SectionHeading from "../common/SectionHeading.astro";
+import SignUpForm from "./SignUpForm.astro";
+---
+
+<div class="newsletter">
+  <Section>
+    <SectionHeading number="08" title="Newsletter" color="green" />
+    <div class="container">
+      <div class="content">
+        <h3>
+          Grab a
+          <br />
+          <span class="highlight">byte</span>
+        </h3>
+        <p>Only essential news about the upcoming events.</p>
+      </div>
+      <div class="form">
+        <SignUpForm />
+      </div>
+    </div>
+  </Section>
+</div>
+
+<style>
+  .newsletter {
+    background-color: var(--main-yellow);
+    padding: 50px 0;
+  }
+
+  .container {
+    display: flex;
+    border: 1px solid var(--font-black);
+    justify-content: space-between;
+    border: 1px solid var(--font-black);
+    box-shadow: 5px 5px var(--font-black);
+    display: flex;
+    justify-content: center;
+  }
+
+  h3 {
+    font-size: 64px;
+    margin: 0;
+  }
+
+  .highlight {
+    text-decoration: underline 0.4em var(--text-highlight);
+    text-underline-offset: -0.23em;
+    text-decoration-skip-ink: none;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px;
+    background-color: #ffffff;
+  }
+
+  .content,
+  .form {
+    flex: 1;
+  }
+
+  .form {
+    background-color: var(--bg-beige);
+  }
+
+  .form :global(.sib-form) {
+    padding: 0;
+  }
+
+  .form :global(#sib-container) {
+    background: transparent;
+  }
+</style>
