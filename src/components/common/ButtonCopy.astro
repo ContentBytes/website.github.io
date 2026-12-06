@@ -1,0 +1,63 @@
+---
+import CopyIcon from "../../assets/icons/copy.svg";
+
+interface Props {
+  value: string;
+  label?: string;
+}
+
+const { value, label = "Copy" } = Astro.props;
+---
+
+<button
+  type="button"
+  class="button-copy shadow-box"
+  data-value={value}
+  aria-label={label}
+>
+  <CopyIcon class="icon" aria-hidden="true" />
+  <span class="label" aria-live="polite">Copy</span>
+</button>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".button-copy");
+
+  buttons.forEach((button) => {
+    const label = button.querySelector(".label")!;
+    let timer: number | undefined;
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.value ?? "");
+        label.textContent = "Copied!";
+      } catch {
+        label.textContent = "Failed";
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (label.textContent = "Copy"), 2000);
+    });
+  });
+</script>
+
+<style>
+  .button-copy {
+    padding: 10px 15px;
+    background-color: var(--bg-white);
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .button-copy:hover {
+    background-color: var(--main-yellow);
+  }
+
+  .button-copy:focus-visible {
+    outline: 2px solid var(--font-black);
+    outline-offset: 3px;
+  }
+</style>

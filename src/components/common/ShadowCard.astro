@@ -18,14 +18,12 @@ const linkProps = href
   : {};
 ---
 
-<Tag class="shadow-card" title={title} {...linkProps}>
+<Tag class="shadow-card shadow-box" title={title} {...linkProps}>
   <Image src={image} alt={alt} width={width} height={height} />
 </Tag>
 
 <style>
   .shadow-card {
-    border: 1px solid var(--font-black);
-    box-shadow: 5px 5px var(--font-black);
     padding: 32px;
     display: flex;
     justify-content: center;

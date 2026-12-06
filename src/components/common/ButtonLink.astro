@@ -20,7 +20,7 @@ const Icon = icon ? icons[icon] : null;
 ---
 
 <a
-  class:list={["button", `button--${variant}`]}
+  class:list={["button", "shadow-box", `button--${variant}`]}
   href={href}
   {...(external && { target: "_blank", rel: "noopener" })}
 >
@@ -30,8 +30,6 @@ const Icon = icon ? icons[icon] : null;
 
 <style>
   .button {
-    border: 1px solid var(--font-black);
-    box-shadow: 5px 5px var(--font-black);
     padding: 20px 35px;
     text-decoration: none;
     display: inline-flex;

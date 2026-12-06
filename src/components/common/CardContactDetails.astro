@@ -1,0 +1,44 @@
+---
+import ButtonCopy from "./ButtonCopy.astro";
+
+interface Props {
+  title: string;
+  value: string;
+}
+
+const { title, value } = Astro.props;
+---
+
+<div class="card shadow-box">
+  <p class="title">{title}</p>
+  <div class="content">
+    <p class="value">{value}</p>
+    <ButtonCopy value={value} label={`Copy ${title}`} />
+  </div>
+</div>
+
+<style>
+  .card {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .title {
+    color: var(--main-green);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .value {
+    margin: 0;
+  }
+</style>

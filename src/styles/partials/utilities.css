@@ -3,3 +3,8 @@
   text-underline-offset: -0.23em;
   text-decoration-skip-ink: none;
 }
+
+.shadow-box {
+  border: 1px solid var(--font-black);
+  box-shadow: 5px 5px var(--font-black);
+}
