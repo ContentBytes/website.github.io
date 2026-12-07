@@ -12,24 +12,41 @@ const partners = [
     name: "Tech Writer Koduje",
     image: TWK,
     url: "https://techwriterkoduje.pl",
+    desc: "A podcast that bridges documentation and coding by exploring  areas in which tech writers and developers can cooperate and learn from each other.",
   },
-  { name: "techwriter.pl", image: TWPL, url: "https://techwriter.pl" },
-  { name: "WaysConf", image: Ways, url: "https://waysconf.com" },
+  {
+    name: "techwriter.pl",
+    image: TWPL,
+    url: "https://techwriter.pl",
+    desc: "A space for content creators to share their experiences and thoughts.",
+  },
+  {
+    name: "WaysConf",
+    image: Ways,
+    url: "https://waysconf.com",
+    desc: "A conference for product, design, and research teams.",
+  },
 ];
 ---
 
 <Section>
   <SectionHeading
-    number="04"
+    number="02"
     title="Media partners"
     color="green"
     align="left"
   />
   <div class="partners-container">
-    <h3>
-      We need <br />
-      <span class="text-highlight">megaphones</span>
-    </h3>
+    <div>
+      <h3>
+        Content-driven <br />
+        <span class="text-highlight">partnerships</span>
+      </h3>
+      <p>
+        Discover the media partners who help us bring the insights,
+        conversations, and highlights of our events to a global audience.
+      </p>
+    </div>
     <div class="partners">
       {partners.map((partner) => (
         <div class="partner">
@@ -40,7 +57,10 @@ const partners = [
             width={80}
             height={80}
           />
-          <p class="partner-name">{partner.name}</p>
+          <div class="partner-details">
+            <p class="partner-name">{partner.name}</p>
+            <p>{partner.desc}</p>
+          </div>
         </div>
       ))}
     </div>
@@ -67,12 +87,15 @@ const partners = [
 
   .partner {
     display: flex;
-    gap: 16px;
-    align-items: center;
+    gap: 32px;
+    align-items: flex-start;
   }
 
+  .partner-details {
+    display: flex;
+    flex-direction: column;
+  }
   .partner-name {
-    align-self: flex-start;
     font-weight: 700;
   }
 </style>
