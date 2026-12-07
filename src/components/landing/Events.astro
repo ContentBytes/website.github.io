@@ -1,17 +1,22 @@
 ---
 import Section from "../common/Section.astro";
 import SectionHeading from "../common/SectionHeading.astro";
+import ShadowCard from "../common/ShadowCard.astro";
 ---
 
 <div class="background">
   <Section>
-    <SectionHeading id="events" number="01" title="Events" color="white"/>
-    <p>Placeholder text</p>
+    <SectionHeading id="events" number="01" title="Events" color="white" />
+    <ShadowCard>
+      <p>We're working on our next event.</p>
+      <p>Stay tuned!</p>
+    </ShadowCard>
   </Section>
 </div>
 
 <style>
   .background {
     background-color: var(--main-green);
+    padding: 50px 0;
   }
 </style>

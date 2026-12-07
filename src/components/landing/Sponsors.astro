@@ -7,20 +7,27 @@ import Forte from "../../assets/partners/forte.svg";
 const ForteUrl = "https://fortedigital.com/";
 ---
 
-<Section>
-  <SectionHeading number="07" title="Sponsors" color="green" align="left" />
-  <h3>Backed by</h3>
-  <ShadowCard
-    image={Forte}
-    title={`Go to ${ForteUrl}`}
-    alt="Forte Digital"
-    href={ForteUrl}
-    height={60}
-  />
-</Section>
+<div class="spacing">
+  <Section>
+    <SectionHeading number="04" title="Sponsors" color="green" align="left" />
+    <h3>Backed by</h3>
+    <ShadowCard
+      image={Forte}
+      title={`Go to ${ForteUrl}`}
+      alt="Forte Digital"
+      href={ForteUrl}
+      height={60}
+    />
+  </Section>
+</div>
 
 <style>
   h3 {
     font-size: 64px;
+    margin-top: 0;
+  }
+
+  .spacing {
+    padding: 50px 0;
   }
 </style>
