@@ -4,6 +4,8 @@ import { Font } from 'astro:assets';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const { footerVariant = "light" } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,7 +23,7 @@ import Footer from '../components/Footer.astro';
 
 		<Header />
 		<slot />
-		<Footer />
+		<Footer variant={footerVariant} />
 	</body>
 </html>
 

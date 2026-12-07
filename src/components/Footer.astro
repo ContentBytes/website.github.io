@@ -3,12 +3,20 @@ import Section from "./common/Section.astro";
 import InfoBar from "./InfoBar.astro";
 
 import { Image } from "astro:assets";
-import Logo from "../assets/logo/logo-black-font.svg";
+import LogoBlack from "../assets/logo/logo-black-font.svg";
+import LogoWhite from "../assets/logo/logo-white-font.svg";
+
 import EmailIcon from "../assets/icons/email.svg";
 import LinkedInIcon from "../assets/icons/linkedin.svg";
 import InstagramIcon from "../assets/icons/instagram.svg";
 
 import { site } from "../data/site";
+
+interface Props {
+  variant?: "light" | "dark";
+}
+const { variant = "light" } = Astro.props;
+const Logo = variant === "dark" ? LogoWhite : LogoBlack;
 
 const links = [
   { label: "Email", href: `mailto:${site.email}`, Icon: EmailIcon },
@@ -20,7 +28,7 @@ const firstLine = "Made of ideas";
 const secondLine = "Powered by people";
 ---
 
-<footer>
+<footer class:list={["site-footer", `site-footer--${variant}`]}>
   <Section>
     <div class="footer">
       <div class="footer_content">
@@ -42,6 +50,19 @@ const secondLine = "Powered by people";
 </footer>
 
 <style>
+  .site-footer--light {
+    --footer-bg: var(--bg-white);
+    --footer-fg: var(--font-black);
+  }
+  .site-footer--dark {
+    --footer-bg: var(--font-black);
+    --footer-fg: var(--font-white);
+  }
+
+  .site-footer {
+    background: var(--footer-bg);
+    color: var(--footer-fg);
+  }
   .logo {
     height: 50px;
     width: auto;
@@ -55,7 +76,7 @@ const secondLine = "Powered by people";
 
   a {
     text-decoration: none;
-    color: var(--font-black);
+    color: var(--footer-fg);
   }
 
   .footer_links {
