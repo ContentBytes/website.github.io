@@ -41,4 +41,11 @@ const { title, value } = Astro.props;
   .value {
     margin: 0;
   }
+
+  @media (max-width: 768px) {
+    .content {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
 </style>

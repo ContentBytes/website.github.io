@@ -23,10 +23,20 @@ const secondLine = "Have a byte";
         <a href="/#events" class="header_link">
           Events
         </a>
-        <a href={CAKE_CONF_URL} target="_blank" rel="noopener" class="header_link">
+        <a
+          href={CAKE_CONF_URL}
+          target="_blank"
+          rel="noopener"
+          class="header_link header_link--cake"
+        >
           CAKE conf
         </a>
-        <ButtonLink label="Say hello" href="/contact" icon="email" variant="white" />
+        <ButtonLink
+          label="Say hello"
+          href="/contact"
+          icon="email"
+          variant="white"
+        />
       </div>
     </div>
   </Section>
@@ -56,5 +66,17 @@ const secondLine = "Have a byte";
     text-decoration: none;
     color: var(--font-black);
     font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .header_links > :global(:not(.header_link--cake)) {
+      display: none;
+    }
+    .logo {
+      height: 36px;
+    }
+    .header_container {
+      padding-bottom: 20px;
+    }
   }
 </style>

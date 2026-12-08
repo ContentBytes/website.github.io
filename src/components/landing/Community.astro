@@ -2,7 +2,7 @@
 import Section from "../common/Section.astro";
 import SectionHeading from "../common/SectionHeading.astro";
 
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
 
 import photo1 from "../../assets/images/community/cakeconf-coffee-break.png";
 import photo2 from "../../assets/images/community/cake-conf-audience.png";
@@ -12,13 +12,16 @@ import photo5 from "../../assets/images/community/cake-conf-afterparty.png";
 import photo6 from "../../assets/images/community/cake-conf-presentation.png";
 
 const pictures = [
-  { src: photo1, alt: "CAKE conf participants chatting during the coffee break" },
+  {
+    src: photo1,
+    alt: "CAKE conf participants chatting during the coffee break",
+  },
   { src: photo2, alt: "CAKE conf participants listening to a presentation" },
   { src: photo3, alt: "CAKE conf participants taking a picture" },
   { src: photo4, alt: "CAKE conf participants taking a picture" },
   { src: photo5, alt: "CAKE conf participant at the afterparty" },
   { src: photo6, alt: "CAKE conf speaker presenting" },
-]
+];
 ---
 
 <div class="background">
@@ -41,12 +44,11 @@ const pictures = [
   .background {
     background-color: var(--bg-beige);
     padding: 50px 0;
-    border-top: 1px solid #C3C5BA;
-    border-bottom: 1px solid #C3C5BA;
+    border-top: 1px solid #c3c5ba;
+    border-bottom: 1px solid #c3c5ba;
   }
 
   h3 {
-    font-size: 64px;
     margin-top: 0;
   }
 
@@ -55,5 +57,11 @@ const pictures = [
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 42px;
+  }
+
+  @media (max-width: 1110px) {
+    .pictures {
+      justify-content: start;
+    }
   }
 </style>

@@ -35,14 +35,12 @@ const secondLine = "Powered by people";
         <Image src={Logo} alt="Logo of Content Bytes" class="logo" />
       </div>
       <div class="footer_links">
-        <div class="footer_links">
-          {links.map(({ label, href, Icon }) => (
-            <a href={href} class="footer_link">
-              <Icon class="icon" aria-hidden="true" />
-              {label}
-            </a>
-          ))}
-        </div>
+        {links.map(({ label, href, Icon }) => (
+          <a href={href} class="footer_link">
+            <Icon class="icon" aria-hidden="true" />
+            {label}
+          </a>
+        ))}
       </div>
     </div>
   </Section>
@@ -92,5 +90,15 @@ const secondLine = "Powered by people";
 
   .footer_link:hover {
     color: var(--main-green);
+  }
+
+  @media (max-width: 768px) {
+    .footer {
+      flex-direction: column;
+    }
+
+    .footer_links {
+      padding-top: 20px;
+    }
   }
 </style>

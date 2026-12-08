@@ -35,10 +35,6 @@ import ButtonLink from "./common/ButtonLink.astro";
     padding: 100px 0; 
   }
 
-  h1 {
-    font-size: 84px;
-  }
-
   .hero_content {
     color: var(--font-gray);
     line-height: 1.6;
@@ -49,4 +45,9 @@ import ButtonLink from "./common/ButtonLink.astro";
     color: var(--main-green);
     font-weight: 700;
   }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding-top: 20px;
+    }
 </style>

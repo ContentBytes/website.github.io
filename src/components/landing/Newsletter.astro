@@ -36,7 +36,6 @@ import SignUpForm from "./SignUpForm.astro";
   }
 
   h3 {
-    font-size: 64px;
     margin: 0;
   }
 
@@ -64,4 +63,9 @@ import SignUpForm from "./SignUpForm.astro";
   .form :global(#sib-container) {
     background: transparent;
   }
+
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
 </style>
